@@ -208,7 +208,7 @@ HTTP Request → Router → Middleware (Auth) → Handler → UseCase → Domain
 - **Infrastructure Layer**: Database connection, migration, seed, and HIS client implementations
 - **Interface Layer**: HTTP handlers and middleware
 
-## Database Schema
+## Er Diagram
 
 ![Database ER Diagram](hospital_diagram.drawio.png)
 
