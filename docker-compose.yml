@@ -1,0 +1,49 @@
+services:
+  postgres:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_DB: hospital_db
+      POSTGRES_USER: hospital
+      POSTGRES_PASSWORD: secret
+    ports:
+      - "5433:5432"
+    volumes:
+      - postgres-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U hospital -d hospital_db"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  hospital-a-mock:
+    build: .
+    command: ["/bin/hospital-a-mock"]
+    environment:
+      APP_PORT: 8081
+    ports:
+      - "8081:8081"
+
+  api:
+    build: .
+    environment:
+      APP_PORT: 8080
+      DATABASE_URL: postgres://hospital:secret@postgres:5432/hospital_db?sslmode=disable
+      TOKEN_SECRET: local-dev-secret
+      HOSPITAL_A_BASE_URL: https://hospital-a.api.co.th
+    depends_on:
+      postgres:
+        condition: service_healthy
+      hospital-a-mock:
+        condition: service_started
+
+  nginx:
+    image: nginx:1.27-alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./nginx.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      - api
+
+volumes:
+  postgres-data:
