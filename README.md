@@ -1,7 +1,5 @@
 # Hospital Middleware Service
 
-A multi-tenant middleware API built with Go that enables hospital staff to register, authenticate, and search patient records across hospital information systems (HIS). Each hospital's data is isolated — staff can only access patients belonging to their own hospital.
-
 ## Tech Stack
 
 | Component   | Technology         |
