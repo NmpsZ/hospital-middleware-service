@@ -228,7 +228,7 @@ Run all unit tests:
 go test ./internal/interfaces/http -v -cover
 ```
 
-Test coverage: **~83%** of statements in the API layer.
+Test coverage: **~83.6%** of statements in the API layer.
 
 ### Test Scenarios
 
@@ -241,10 +241,3 @@ Test coverage: **~83%** of statements in the API layer.
 | TestPatientSearchFetchesFromHISAndFiltersHospital | ✅ Positive + ❌ Negative | Fetch from HIS works + cross-hospital isolation |
 | TestHandlersBadJSON | ❌ Negative | Malformed JSON returns 400 |
 | TestHandlersInvalidInput | ❌ Negative | Empty fields return 400 |
-
-## Documentation
-
-See [docs/development-plan.md](docs/development-plan.md) for:
-- Project Structure
-- API Specification
-- ER Diagram
